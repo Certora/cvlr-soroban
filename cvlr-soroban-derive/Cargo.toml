@@ -25,6 +25,7 @@ quote = { workspace = true }
 syn = { workspace = true }
 proc-macro2 = { workspace = true }
 darling = { version = "0.20" }
+soroban-sdk = { workspace = true }
 
 [dev-dependencies]
 macrotest = { workspace = true }
