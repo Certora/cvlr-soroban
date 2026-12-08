@@ -1,9 +1,7 @@
-use cvlr_nondet::{
-    cvlr_nondet_i32, cvlr_nondet_u32, cvlr_nondet_u64, nondet, Nondet,
-};
+use cvlr_nondet::{cvlr_nondet_i32, cvlr_nondet_u32, cvlr_nondet_u64, nondet, Nondet};
 use soroban_sdk::{
-    auth::Context, crypto::Hash, Address, Bytes, Duration, Env, IntoVal, Map, String,
-    Symbol, Timepoint, TryFromVal, Val, Vec, I256, U256,
+    auth::Context, crypto::Hash, Address, Bytes, Duration, Env, IntoVal, Map, String, Symbol,
+    Timepoint, TryFromVal, Val, Vec, I256, U256,
 };
 
 #[cfg(feature = "muxedaddress")]
@@ -26,7 +24,7 @@ pub fn nondet_context() -> Context {
     let env: Env = Env::default();
     let val = nondet_val();
     Context::try_from_val(&env, &val).expect("nondet context")
-}				
+}
 
 pub fn nondet_address() -> Address {
     let v: u64 = nondet();
@@ -137,7 +135,7 @@ macro_rules! nondet_bytesn_fn {
 }
 
 pub fn nondet_bytes_internal(sz: u32) -> Bytes {
-   let mut out: Bytes = Bytes::new(&Env::default());
+    let mut out: Bytes = Bytes::new(&Env::default());
     seq!(i in 0..10 {
       if i < sz/32 {
         out.append(&nondet_u256().to_be_bytes());
@@ -152,7 +150,7 @@ pub fn nondet_bytes() -> Bytes {
 }
 
 pub fn nondet_bytes1() -> Bytes {
-    nondet_bytes_internal(1) 
+    nondet_bytes_internal(1)
 }
 
 pub fn nondet_duration() -> Duration {
@@ -164,7 +162,7 @@ pub fn nondet_timepoint() -> Timepoint {
 }
 
 pub fn nondet_string() -> String {
-  String::from(nondet_bytes())
+    String::from(nondet_bytes())
 }
 
 pub fn nondet_u256() -> U256 {
@@ -200,9 +198,9 @@ pub fn nondet_bool() -> bool {
 }
 
 pub fn nondet_option<T>(o: T) -> Option<T> {
- if nondet_bool() {
-   Some(o)
- } else {
-   None
- }
+    if nondet_bool() {
+        Some(o)
+    } else {
+        None
+    }
 }
