@@ -29,4 +29,3 @@ darling = { version = "0.20" }
 [dev-dependencies]
 macrotest = { workspace = true }
 trybuild = { workspace = true }
-soroban-sdk = { workspace = true }
