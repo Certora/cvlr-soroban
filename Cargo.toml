@@ -3,7 +3,7 @@ resolver = "2"
 members = ["cvlr-soroban", "cvlr-soroban-macros", "cvlr-soroban-derive"]
 
 [workspace.package]
-version = "0.4.0"
+version = "0.5.0"
 authors = [
     "Arie Gurfinkel <arie@certora.com>",
     "Jorge A. Navas <jorge@certora.com>",
@@ -38,8 +38,8 @@ quote = "1"
 syn = "2"
 macrotest = "1"
 trybuild = "1"
-soroban-sdk = "26.1.0"
+soroban-sdk = "30.0.0"
 
-cvlr-asserts = { git = "https://github.com/Certora/cvlr", branch = "0.6.1-soroban-changes" }
-cvlr-nondet = {  git = "https://github.com/Certora/cvlr", branch = "0.6.1-soroban-changes", default-features = false }
-cvlr-log = {  git = "https://github.com/Certora/cvlr", branch = "0.6.1-soroban-changes", default-features = false }
+cvlr-asserts = "0.6.6"
+cvlr-nondet = { version = "0.6.6", default-features = false }
+cvlr-log = { version = "0.6.6", default-features = false }

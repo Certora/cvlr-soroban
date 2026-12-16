@@ -10,10 +10,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
-  - `#[rule]` ends the rule with `cvlr_vacuity_check!()`, as `cvlr`'s `#[rule]` does, so the Prover's rule-sanity
-    check can report a rule whose end no execution reaches. An early `return` skips it.
 
 ### Removed
+
+### Fixed
+
+
+## [0.5.0] - 2026-12-16
+
+### Changed
+  - `soroban-sdk` 30.0.0: this line serves contracts on sdk 30. Building a contract on sdk 30
+    needs `STELLAR_CLI_VERSION` set to the stellar-cli version (30.0.0 or later), which the
+    sdk's build script checks.
+  - The `cvlr` core crates come from their crates.io release (0.6.6) instead of a git branch,
+    so a build of this crate no longer moves when that branch does.
+  - `#[rule]` ends the rule with `cvlr_vacuity_check!()`, as `cvlr`'s `#[rule]` does, so the Prover's rule-sanity
+    check can report a rule whose end no execution reaches. An early `return` skips it.
 
 ### Fixed
   - `cvlr-soroban` builds for `wasm32v1-none` again: the workspace's `cvlr-nondet` and `cvlr-log` dependencies
